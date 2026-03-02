@@ -21,6 +21,8 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.navigation.compose)
             implementation(libs.coil)
+            implementation(libs.koin.android)
+            implementation(libs.koin.androidx.compose)
         }
         commonMain.dependencies {
             implementation(compose.runtime)

@@ -7,8 +7,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.kmpecom.AboutScreen
-import com.example.kmpecom.Screens
+import com.example.kmpecom.about_device.AboutScreen
+import com.example.kmpecom.core.navigation.Screens
 import com.example.kmpecom.article.ArticleScreen
 import com.example.kmpecom.article.ArticleViewModel
 

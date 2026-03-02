@@ -14,30 +14,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
-class ArticleViewModel() : BaseViewModel() {
+class ArticleViewModel(
+    val articleUseCase: ArticleUseCase
+) : BaseViewModel() {
     private val _articleState: MutableStateFlow<ArticleState> = MutableStateFlow(ArticleState())
     val articleState: StateFlow<ArticleState> get() = _articleState
-    private val useCase: ArticleUseCase
 
     init {
-        val httpClient = HttpClient {
-            install(ContentNegotiation) {
-                json(Json {
-                    prettyPrint = true
-                    isLenient = true
-                    ignoreUnknownKeys = true
-                })
-            }
-
-        }
-        val service = ArticleService(httpClient)
-        useCase = ArticleUseCase(service)
         getArticles()
     }
 
     private fun getArticles() {
         scope.launch {
-            val articles = useCase.fetchArticles()
+            val articles = articleUseCase.fetchArticles()
             _articleState.emit(
                 ArticleState(
                     articles = articles,

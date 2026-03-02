@@ -1,4 +1,4 @@
-package com.example.kmpecom
+package com.example.kmpecom.about_device
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.kmpecom.Platform
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
