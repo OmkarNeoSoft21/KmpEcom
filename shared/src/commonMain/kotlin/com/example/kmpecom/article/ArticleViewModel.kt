@@ -2,7 +2,7 @@ package com.example.kmpecom.article
 
 import com.example.kmpecom.BaseViewModel
 import com.example.kmpecom.article.data.ArticleService
-import com.example.kmpecom.article.data.ArticleUseCase
+import com.example.kmpecom.article.domain.ArticleUseCase
 import com.example.kmpecom.article.domain.Article
 import com.example.kmpecom.article.domain.ArticleState
 import io.ktor.client.HttpClient

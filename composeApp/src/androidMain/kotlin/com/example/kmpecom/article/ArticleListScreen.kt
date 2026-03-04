@@ -33,13 +33,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.kmpecom.article.domain.Article
 import com.example.kmpecom.article.domain.ArticleState
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ArticleScreen(viewModel: ArticleViewModel, onAboutScreenClick: () -> Unit) {
+fun ArticleScreen(viewModel: ArticleViewModel = koinViewModel(), onAboutScreenClick: () -> Unit) {
     val state by viewModel.articleState.collectAsState()
     Column {
         TopAppBar(

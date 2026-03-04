@@ -14,7 +14,7 @@ import com.example.kmpecom.article.ArticleViewModel
 
 
 @Composable
-fun AppScaffold(articlesViewModel: ArticleViewModel) {
+fun AppScaffold() {
     val navController = rememberNavController()
 
     Scaffold {
@@ -22,8 +22,7 @@ fun AppScaffold(articlesViewModel: ArticleViewModel) {
             navController = navController,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(it),
-            articlesViewModel
+                .padding(it)
         )
     }
 }
@@ -32,7 +31,6 @@ fun AppScaffold(articlesViewModel: ArticleViewModel) {
 fun AppNavHost(
     navController: NavHostController,
     modifier: Modifier = Modifier,
-    articlesViewModel: ArticleViewModel
 ) {
     NavHost(
         navController = navController,
@@ -41,7 +39,6 @@ fun AppNavHost(
     ) {
         composable(Screens.ARTICLES.route) {
             ArticleScreen(
-                articlesViewModel,
                 onAboutScreenClick = { navController.navigate(Screens.ABOUT_DEVICE.route) },
             )
         }

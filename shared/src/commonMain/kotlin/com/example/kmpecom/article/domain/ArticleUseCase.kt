@@ -1,6 +1,8 @@
-package com.example.kmpecom.article.data
+package com.example.kmpecom.article.domain
 
-import com.example.kmpecom.article.domain.Article
+import com.example.kmpecom.article.data.ArticleItemModel
+import com.example.kmpecom.article.data.ArticleRepository
+import com.example.kmpecom.article.data.ArticleService
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toLocalDateTime
@@ -8,11 +10,11 @@ import kotlin.math.abs
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-class ArticleUseCase(private val articleService: ArticleService) {
+class ArticleUseCase(private val articleService: ArticleRepository) {
     suspend fun fetchArticles(): List<Article> {
-        return toMap(articleService.fetchArticles())
+        return toMap(articleService.getArticles())
     }
-    
+
     fun toMap(list: List<ArticleItemModel?>): List<Article> {
         return list.map {
             Article(
@@ -27,9 +29,9 @@ class ArticleUseCase(private val articleService: ArticleService) {
 
     fun getDaysAgoString(date: String): String{
         if (date.isEmpty()) return "--||--"
-        val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+        val today = Clock.System.now().toLocalDateTime(TimeZone.Companion.currentSystemDefault()).date
         val days = today.daysUntil(
-            Instant.parse(date).toLocalDateTime(TimeZone.currentSystemDefault()).date
+            Instant.Companion.parse(date).toLocalDateTime(TimeZone.Companion.currentSystemDefault()).date
         )
         val result = when(abs(days)){
             0 -> "Today"

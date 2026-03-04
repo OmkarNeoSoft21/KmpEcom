@@ -16,7 +16,7 @@ extension ArticleScreen{
         let articlesViewModel: ArticleViewModel
         
         init() {
-            articlesViewModel = ArticleViewModel()
+            articlesViewModel = KoinInjector().articleViewModel
             articleState = articlesViewModel.articleState.value
         }
         
