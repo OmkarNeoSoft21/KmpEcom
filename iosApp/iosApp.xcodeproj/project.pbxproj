@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		92BA20782F5947FB00362800 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 92BA20772F5947FB00362800 /* libsqlite3.tbd */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		7A4C5837162F6E5214FBBD61 /* KmpEcom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KmpEcom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		92BA20772F5947FB00362800 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -41,6 +46,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				92BA20782F5947FB00362800 /* libsqlite3.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -55,11 +61,20 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		92BA20762F5947FB00362800 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				92BA20772F5947FB00362800 /* libsqlite3.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		97828FD4F6BFC1613E745430 = {
 			isa = PBXGroup;
 			children = (
 				9F7BBCD509790B88F5F13702 /* Configuration */,
 				D170C29815E466716F3EBFF2 /* iosApp */,
+				92BA20762F5947FB00362800 /* Frameworks */,
 				413C876BA497D82D75726A1F /* Products */,
 			);
 			sourceTree = "<group>";

@@ -6,7 +6,7 @@ import org.koin.core.component.inject
 import org.koin.core.context.startKoin
 
 fun koinInit(){
-    val modules = sharedKoinModule
+    val modules = sharedKoinModule + databaseModule
     startKoin {
         modules(modules)
     }

@@ -11,8 +11,8 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 
 class ArticleUseCase(private val articleService: ArticleRepository) {
-    suspend fun fetchArticles(): List<Article> {
-        return toMap(articleService.getArticles())
+    suspend fun fetchArticles(isForceFetch: Boolean): List<Article> {
+        return toMap(articleService.getArticles(isForceFetch))
     }
 
     fun toMap(list: List<ArticleItemModel?>): List<Article> {

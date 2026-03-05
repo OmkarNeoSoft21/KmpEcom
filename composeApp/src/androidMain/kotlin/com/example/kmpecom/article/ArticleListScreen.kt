@@ -1,6 +1,10 @@
 package com.example.kmpecom.article
 
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -21,9 +25,15 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -37,12 +47,48 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.kmpecom.article.domain.Article
 import com.example.kmpecom.article.domain.ArticleState
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ArticleScreen(viewModel: ArticleViewModel = koinViewModel(), onAboutScreenClick: () -> Unit) {
     val state by viewModel.articleState.collectAsState()
+    var isRefreshing by remember { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
+    val onRefresh: () -> Unit = {
+        coroutineScope.launch {
+            isRefreshing = true
+            viewModel.getArticles(true)
+            delay(500)
+            isRefreshing = false
+        }
+    }
+
+    val refreshState = remember {
+        object : PullToRefreshState {
+            private val anim = Animatable(0f, Float.VectorConverter)
+
+            override val distanceFraction
+                get() = anim.value
+
+            override val isAnimating: Boolean
+                get() = anim.isRunning
+
+            override suspend fun animateToThreshold() {
+                anim.animateTo(1f, spring(dampingRatio = Spring.DampingRatioHighBouncy))
+            }
+
+            override suspend fun animateToHidden() {
+                anim.animateTo(0f)
+            }
+
+            override suspend fun snapTo(targetValue: Float) {
+                anim.snapTo(targetValue)
+            }
+        }
+    }
     Column {
         TopAppBar(
             modifier = Modifier.wrapContentHeight(),
@@ -62,8 +108,11 @@ fun ArticleScreen(viewModel: ArticleViewModel = koinViewModel(), onAboutScreenCl
             LoadingBar()
         else if (state.error != null)
             ErrorMessage(state.error)
-        else
-            ArticleContentView(state)
+        else{
+            PullToRefreshBox(isRefreshing = isRefreshing, state = refreshState, onRefresh = onRefresh) {
+                ArticleContentView(state)
+            }
+        }
     }
 }
 

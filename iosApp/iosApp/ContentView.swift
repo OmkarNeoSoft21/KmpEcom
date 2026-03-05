@@ -4,8 +4,9 @@ import Shared
 struct ContentView: View {
     @State private var shouldOpenAbout = false
     var body: some View {
+        let articleScren =  ArticleScreen(viewModel: .init())
         NavigationStack{
-            ArticleScreen(viewModel: .init())
+            articleScren
                 .navigationTitle("Article")
                 .navigationBarTitleDisplayMode(.automatic)
                 .toolbar() {
@@ -20,6 +21,8 @@ struct ContentView: View {
                         }
                     }
                 }
+        }.refreshable {
+            articleScren.viewModel.articlesViewModel.getArticles(isForceFetch:true)
         }
         
     }

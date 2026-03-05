@@ -39,7 +39,6 @@ struct ArticleScreen: View {
     var body: some View {
          
         VStack{
-            //AppBar()
             
             if viewModel.articleState.loading{
                 Loader()

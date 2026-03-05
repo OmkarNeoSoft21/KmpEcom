@@ -21,12 +21,12 @@ class ArticleViewModel(
     val articleState: StateFlow<ArticleState> get() = _articleState
 
     init {
-        getArticles()
+        getArticles(false)
     }
 
-    private fun getArticles() {
+     fun getArticles(isForceFetch: Boolean) {
         scope.launch {
-            val articles = articleUseCase.fetchArticles()
+            val articles = articleUseCase.fetchArticles(isForceFetch)
             _articleState.emit(
                 ArticleState(
                     articles = articles,
